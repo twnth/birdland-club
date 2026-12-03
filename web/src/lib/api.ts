@@ -1,8 +1,7 @@
 export function apiBase() {
-  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-    return `${window.location.protocol}//${window.location.hostname}:8080`;
-  }
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+  // Keep browser requests on the current origin. Next.js proxies them to the
+  // API, which also lets one HTTPS tunnel serve both the web app and API.
+  return '';
 }
 export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let response: Response;
