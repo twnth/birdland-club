@@ -40,7 +40,10 @@ services:
       livekit:
         condition: service_started
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        API_INTERNAL_URL: http://api:8080
     environment:
       API_INTERNAL_URL: http://api:8080
     ports:
