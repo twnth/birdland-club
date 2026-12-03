@@ -1,0 +1,14 @@
+.env
+.env.local
+**/.env.local
+**/node_modules/
+**/.next/
+**/build/
+**/.gradle/
+.gradle-home/
+**/*.tsbuildinfo
+.flutter-sdk/
+.pub-cache/
+.config/
+flutter_*.log
+.DS_Store

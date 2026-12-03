@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-birdland}
+      POSTGRES_USER: ${POSTGRES_USER:-birdland}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-birdland}
+    volumes:
+      - birdland_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 10
+  livekit:
+    image: livekit/livekit-server:v1.9.0
+    command: ["--dev", "--bind", "0.0.0.0", "--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./livekit.local.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/birdland
+      DATABASE_USER: ${POSTGRES_USER:-birdland}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-birdland}
+      SPRING_FLYWAY_VALIDATE_ON_MIGRATE: "false"
+      WEB_ORIGIN: http://localhost:3000
+      LIVEKIT_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      MUSICBRAINZ_USER_AGENT: ${MUSICBRAINZ_USER_AGENT:-BirdlandClub/0.2 (https://github.com/onigiriman)}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ""
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_started
+volumes:
+  birdland_data:

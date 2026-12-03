@@ -1,0 +1,17 @@
+server:
+  port: ${API_PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/birdland}
+    username: ${DATABASE_USER:birdland}
+    password: ${DATABASE_PASSWORD:birdland}
+  flyway:
+    enabled: true
+app:
+  web-origin: ${WEB_ORIGIN:http://localhost:3000}
+  secure-cookie: ${SECURE_COOKIE:false}
+  livekit-url: ${LIVEKIT_URL:}
+  livekit-api-key: ${LIVEKIT_API_KEY:}
+  livekit-api-secret: ${LIVEKIT_API_SECRET:}
+  musicbrainz-user-agent: ${MUSICBRAINZ_USER_AGENT:BirdlandClub/0.2 (https://github.com/onigiriman)}
