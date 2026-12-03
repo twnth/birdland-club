@@ -5,6 +5,8 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 ARG API_INTERNAL_URL=http://localhost:8080
 ENV API_INTERNAL_URL=$API_INTERNAL_URL
+ARG LIVEKIT_INTERNAL_URL=http://localhost:7880
+ENV LIVEKIT_INTERNAL_URL=$LIVEKIT_INTERNAL_URL
 RUN npm run build
 
 FROM node:22-alpine

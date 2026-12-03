@@ -44,6 +44,7 @@ services:
       context: ./web
       args:
         API_INTERNAL_URL: http://api:8080
+        LIVEKIT_INTERNAL_URL: http://livekit:7880
     environment:
       API_INTERNAL_URL: http://api:8080
     ports:
